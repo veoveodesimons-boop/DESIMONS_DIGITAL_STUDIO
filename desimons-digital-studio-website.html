@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Desimons Digital Studio — professional photography, videography, passport photography and creative visual services in Lekki, Lagos.">
+  <title>Desimons Digital Studio | Photography & Creative Services</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #647084;
+      --brand: #e5a52d;
+      --brand-dark: #bd7d12;
+      --paper: #ffffff;
+      --soft: #f5f7fa;
+      --line: #e6eaf0;
+      --dark: #111827;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.05rem; font-weight: 850; letter-spacing: -.04em; }
+    .brand span { color: var(--brand-dark); }
+    nav { display: flex; align-items: center; gap: 28px; font-size: .93rem; font-weight: 650; color: #4b5565; }
+    nav a:hover { color: var(--brand-dark); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; padding: 12px 20px; font-weight: 750;
+      background: var(--brand); color: #211707; border: 1px solid var(--brand);
+      transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); background: #f0b746; }
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background: linear-gradient(110deg, rgba(12,18,31,.94), rgba(12,18,31,.70)),
+        url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2000&q=85") center/cover;
+      padding: 112px 0 120px;
+    }
+    .hero:after { content:""; position:absolute; width:440px; height:440px; border:1px solid rgba(229,165,45,.35); border-radius:50%; right:-150px; top:-150px; }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { color: var(--brand); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 850; }
+    h1 { font-size: clamp(2.65rem, 6vw, 5.15rem); line-height: 1.04; letter-spacing: -.055em; margin: 18px 0 22px; }
+    .hero p { max-width: 610px; color: #d5dbe5; font-size: 1.12rem; margin: 0 0 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.5); color: white; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.12; margin: 10px 0 14px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; align-items: center; }
+    .about-image {
+      min-height: 430px; border-radius: 24px;
+      background: url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85") center/cover;
+      box-shadow: 18px 18px 0 #f4e8d1;
+    }
+    .about-copy h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.045em; margin: 10px 0 18px; }
+    .about-copy p { color: var(--muted); }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .check { font-weight: 700; font-size: .93rem; }
+    .check:before { content: "✓"; color: var(--brand-dark); margin-right: 9px; font-weight: 900; }
+    .services { background: var(--soft); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 28px; transition: transform .2s, box-shadow .2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(20,30,50,.08); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #fff4dc; color: #9a650c; font-size: 1.35rem; }
+    .service-card h3 { margin: 18px 0 8px; font-size: 1.12rem; }
+    .service-card p { color: var(--muted); font-size: .94rem; margin: 0; }
+    .contact { background: var(--dark); color: white; }
+    .contact .section-head p { color: #b9c2d0; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: start; }
+    .contact-info { display: grid; gap: 20px; }
+    .contact-item { padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .contact-item small { color: var(--brand); display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px; }
+    .contact-item a, .contact-item p { color: #e1e6ed; margin: 0; }
+    form { background: white; color: var(--ink); border-radius: 20px; padding: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: .85rem; font-weight: 750; margin: 0 0 7px; }
+    input, textarea, select { width: 100%; border: 1px solid #dce2e9; border-radius: 10px; padding: 12px 13px; font: inherit; margin-bottom: 16px; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--brand-dark); box-shadow: 0 0 0 3px rgba(229,165,45,.15); }
+    textarea { min-height: 120px; resize: vertical; }
+    form .btn { width: 100%; cursor: pointer; font: inherit; }
+    footer { background: #0c1220; color: #9ca8b8; padding: 24px 0; font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-row strong { color: white; }
+    @media (max-width: 800px) {
+      nav { gap: 14px; font-size: .85rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-image { min-height: 330px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 88px 0 96px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 68px; flex-wrap: wrap; padding: 12px 0; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: .8rem; }
+      .nav-cta { padding: 9px 14px; font-size: .85rem; }
+      section { padding: 68px 0; }
+      .service-grid, .form-row, .checks { grid-template-columns: 1fr; }
+      form { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">DESIMONS <span>DIGITAL STUDIO</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Photography · Film · Creative Production</div>
+        <h1>We capture moments. We create lasting impressions.</h1>
+        <p>Professional photography, video coverage and creative visual services for people, brands and unforgettable occasions.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Book a session</a>
+          <a class="btn btn-outline" href="#services">Explore our services</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Professional photography camera"></div>
+        <div class="about-copy">
+          <div class="eyebrow">About Desimons</div>
+          <h2>Creative quality. Professional service. Memorable results.</h2>
+          <p>Desimons Digital Studio is a photography and visual-production business based in Lekki, Lagos. We help individuals, families and organisations preserve important moments through thoughtful photography, video coverage and polished creative work.</p>
+          <p>From a simple passport photograph to a major celebration, we focus on clear communication, attention to detail and results you will be proud to share.</p>
+          <div class="checks">
+            <div class="check">Professional team</div>
+            <div class="check">Careful attention to detail</div>
+            <div class="check">Indoor and outdoor coverage</div>
+            <div class="check">Personalised service</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What we do</div>
+          <h2>Our services</h2>
+          <p>Creative services designed to help you preserve memories, present your best image and make every occasion count.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">📸</div><h3>Photography</h3><p>Portrait, family, fashion and professional photography in studio or on location.</p></article>
+          <article class="service-card"><div class="service-icon">🎥</div><h3>Video Coverage</h3><p>Professional video coverage for weddings, celebrations, corporate events and special occasions.</p></article>
+          <article class="service-card"><div class="service-icon">🪪</div><h3>Passport Photography</h3><p>Passport and visa photographs prepared to meet the required country-specific dimensions.</p></article>
+          <article class="service-card"><div class="service-icon">💍</div><h3>Wedding & Event Coverage</h3><p>Thoughtful photo and video coverage for traditional weddings, white weddings and events.</p></article>
+          <article class="service-card"><div class="service-icon">✨</div><h3>Creative Video Editing</h3><p>Polished edits, colour finishing and engaging visual storytelling for your footage.</p></article>
+          <article class="service-card"><div class="service-icon">🖼️</div><h3>Photo Enlargements</h3><p>Beautiful canvas and wood photo enlargements to display your favourite memories.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Let's work together</div>
+          <h2>Tell us what you have in mind.</h2>
+          <p>Contact our team for bookings, service enquiries and quotations. We’ll be happy to help.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item"><small>Visit us</small><p>No. 2 Chevron Drive, Lekki, Lagos, Nigeria</p></div>
+            <div class="contact-item"><small>Call us</small><a href="tel:+2347060648200">+234 706 064 8200</a><br><a href="tel:+2348026781787">+234 802 678 1787</a><br><a href="tel:+2348065982369">+234 806 598 2369</a></div>
+            <div class="contact-item"><small>WhatsApp</small><a href="https://wa.me/2347060648200" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
+            <div class="contact-item"><small>Business hours</small><p>Contact us to confirm availability and schedule your session.</p></div>
+          </div>
+          <form id="contactForm">
+            <div class="form-row">
+              <div><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div>
+              <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+234..." required></div>
+            </div>
+            <label for="service">Service you need</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Photography</option><option>Video coverage</option><option>Passport photography</option>
+              <option>Wedding or event coverage</option><option>Video editing</option><option>Photo enlargement</option><option>Other enquiry</option>
+            </select>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us a little about your request..."></textarea>
+            <button class="btn" type="submit">Send enquiry on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> <strong>Desimons Digital Studio.</strong> All rights reserved.</div>
+      <div>Quality visuals. Lasting memories.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+      const text = `Hello Desimons Digital Studio. My name is ${name}. My phone number is ${phone}. I am interested in: ${service}. ${message}`;
+      window.open("https://wa.me/2347060648200?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
